@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#183550" />
+  <title>Caminhos da Vida</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell" aria-label="Jogo Caminhos da Vida">
+    <header class="game-header">
+      <a class="brand" href="#inicio" aria-label="Voltar ao início">CAMINHOS DA VIDA</a>
+      <button id="resetButton" class="small-button" type="button">RECOMEÇAR</button>
+    </header>
+
+    <section id="startScreen" class="screen visible">
+      <div class="title-card">
+        <p class="eyebrow">SUA HISTÓRIA COMEÇA AQUI</p>
+        <h1>CAMINHOS<br /><span>DA VIDA</span></h1>
+        <div class="pixel-scene" aria-hidden="true"><i class="house"></i><i class="person"></i><i class="sun"></i></div>
+        <p class="intro">Você tem 18 anos, uma casa simples e um futuro para construir.</p>
+        <button id="beginButton" class="pixel-button" type="button">COMEÇAR HISTÓRIA</button>
+      </div>
+    </section>
+
+    <section id="setupScreen" class="screen" aria-hidden="true">
+      <div class="choice-card">
+        <p class="eyebrow">ANTES DE COMEÇAR</p>
+        <h2>QUEM VAI VIVER ESTA HISTÓRIA?</h2>
+        <label class="name-field" for="playerName">NOME DO PERSONAGEM
+          <input id="playerName" maxlength="16" autocomplete="off" placeholder="EX.: SAMUEL" />
+        </label>
+        <p class="setup-label">ONDE ELE VAI MORAR?</p>
+        <div id="homeChoices" class="home-grid">
+          <button class="home-choice selected" data-home="family" type="button"><strong>COM A FAMÍLIA</strong><small>Mais apoio e felicidade.</small></button>
+          <button class="home-choice" data-home="alone" type="button"><strong>SOZINHO</strong><small>Mais liberdade, mas custa mais.</small></button>
+        </div>
+        <button id="setupContinueButton" class="pixel-button" type="button">CONTINUAR</button>
+      </div>
+    </section>
+
+    <section id="starterScreen" class="screen" aria-hidden="true">
+      <div class="choice-card">
+        <p class="eyebrow">PRESENTE DE INÍCIO</p>
+        <h2>VOCÊ RECEBEU R$ 500. O QUE VAI FAZER?</h2>
+        <div id="starterChoices" class="starter-grid">
+          <button class="starter-choice" data-starter="save" type="button"><strong>GUARDAR</strong><small>Fica no seu dinheiro para o futuro.</small></button>
+          <button class="starter-choice" data-starter="study" type="button"><strong>MATERIAIS</strong><small>Compra livros e itens para estudar.</small></button>
+          <button class="starter-choice" data-starter="invest" type="button"><strong>INVESTIR</strong><small>Usa no primeiro passo do negócio.</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pathScreen" class="screen" aria-hidden="true">
+      <div class="choice-card">
+        <p class="eyebrow">AOS 18 ANOS</p>
+        <h2>QUAL CAMINHO VOCÊ VAI SEGUIR?</h2>
+        <div class="choice-grid">
+          <button class="path-choice faculty" data-path="faculty" type="button"><span>▣</span><strong>FACULDADE</strong><small>Estude para seguir uma profissão.</small></button>
+          <button class="path-choice business" data-path="business" type="button"><span>▤</span><strong>NEGÓCIOS</strong><small>Crie e faça sua empresa crescer.</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="careerScreen" class="screen" aria-hidden="true">
+      <div class="choice-card">
+        <p id="careerKicker" class="eyebrow">SEU PRÓXIMO PASSO</p>
+        <h2 id="careerTitle">O QUE VOCÊ QUER FAZER?</h2>
+        <div id="careerChoices" class="career-grid"></div>
+        <button id="backPathButton" class="small-button back-button" type="button">← VOLTAR</button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen" aria-hidden="true">
+      <div class="life-board">
+        <section class="stat-bar" aria-live="polite">
+          <div class="stat"><span>IDADE</span><strong id="ageValue">18</strong></div>
+          <div class="stat"><span>DINHEIRO</span><strong id="moneyValue">R$ 0</strong></div>
+          <div class="stat"><span>FELIZ</span><strong id="happinessValue">0%</strong></div>
+        </section>
+        <div class="story-scene" aria-hidden="true"><i id="sceneBuilding" class="scene-building"></i><i class="scene-person"></i><i class="scene-tree"></i></div>
+        <section class="story-card">
+          <p id="lifeTitle" class="life-title">Sua história</p>
+          <h2 id="eventTitle">Pronto para começar</h2>
+          <p id="eventText">Escolha seu caminho e faça boas decisões.</p>
+          <div id="choiceActions" class="action-grid"></div>
+        </section>
+        <section class="life-summary">
+          <p><span>CAMINHO:</span> <strong id="pathValue">—</strong></p>
+          <p><span>PATRIMÔNIO:</span> <strong id="assetsValue">R$ 0</strong></p>
+          <p><span>CASA / FAMÍLIA:</span> <strong id="familyValue">Ainda não</strong></p>
+        </section>
+      </div>
+    </section>
+
+    <section id="finalScreen" class="screen" aria-hidden="true">
+      <div class="title-card final-card">
+        <p id="finalKicker" class="eyebrow">AOS 80 ANOS</p>
+        <h2 id="finalTitle">Sua jornada terminou</h2>
+        <p id="finalText" class="intro"></p>
+        <div id="finalStats" class="final-stats"></div>
+        <button id="newLifeButton" class="pixel-button" type="button">COMEÇAR NOVA VIDA</button>
+      </div>
+    </section>
+
+    <footer class="help-text">A vida muda a cada escolha. Cuide do dinheiro e da felicidade.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
