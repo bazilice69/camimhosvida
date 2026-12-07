@@ -14,22 +14,22 @@
       label: 'FACULDADE',
       title: 'QUAL PROFISSÃO VOCÊ QUER SEGUIR?',
       careers: [
-        { name: 'TECNOLOGIA', icon: '⌘', work: 'PROGRAMADOR(A)', income: 780, study: 420, color: '#8067b4' },
-        { name: 'SAÚDE', icon: '+', work: 'PROFISSIONAL DA SAÚDE', income: 920, study: 580, color: '#d95757' },
-        { name: 'DIREITO', icon: '§', work: 'ADVOGADO(A)', income: 850, study: 530, color: '#355b9d' },
-        { name: 'EDUCAÇÃO', icon: '★', work: 'PROFESSOR(A)', income: 620, study: 330, color: '#4d9b62' },
-        { name: 'ARTES', icon: '♫', work: 'ARTISTA', income: 540, study: 290, color: '#ef8846' },
+        { name: 'TECNOLOGIA', icon: '💻', scene: '💻', work: 'PROGRAMADOR(A)', income: 780, study: 420, color: '#8067b4' },
+        { name: 'SAÚDE', icon: '🩺', scene: '🏥', work: 'PROFISSIONAL DA SAÚDE', income: 920, study: 580, color: '#d95757' },
+        { name: 'DIREITO', icon: '⚖️', scene: '⚖️', work: 'ADVOGADO(A)', income: 850, study: 530, color: '#355b9d' },
+        { name: 'EDUCAÇÃO', icon: '📚', scene: '🏫', work: 'PROFESSOR(A)', income: 620, study: 330, color: '#4d9b62' },
+        { name: 'ARTES', icon: '🎨', scene: '🎨', work: 'ARTISTA', income: 540, study: 290, color: '#ef8846' },
       ],
     },
     business: {
       label: 'NEGÓCIOS',
       title: 'QUAL NEGÓCIO VOCÊ QUER ABRIR?',
       careers: [
-        { name: 'RESTAURANTE', icon: '▣', work: 'DONO(A) DE RESTAURANTE', income: 860, study: 540, color: '#ef8846' },
-        { name: 'LOJA DE ROUPAS', icon: '♧', work: 'DONO(A) DE LOJA', income: 740, study: 420, color: '#d95757' },
-        { name: 'OFICINA', icon: '⚙', work: 'DONO(A) DE OFICINA', income: 790, study: 470, color: '#576f9e' },
-        { name: 'MERCADO', icon: '▤', work: 'DONO(A) DE MERCADO', income: 700, study: 390, color: '#4d9b62' },
-        { name: 'ESTÚDIO DE JOGOS', icon: '◉', work: 'CRIADOR(A) DE JOGOS', income: 680, study: 440, color: '#8067b4' },
+        { name: 'RESTAURANTE', icon: '🍽️', scene: '🍽️', work: 'DONO(A) DE RESTAURANTE', income: 860, study: 540, color: '#ef8846' },
+        { name: 'LOJA DE ROUPAS', icon: '👕', scene: '🛍️', work: 'DONO(A) DE LOJA', income: 740, study: 420, color: '#d95757' },
+        { name: 'OFICINA', icon: '🔧', scene: '🔧', work: 'DONO(A) DE OFICINA', income: 790, study: 470, color: '#576f9e' },
+        { name: 'MERCADO', icon: '🛒', scene: '🛒', work: 'DONO(A) DE MERCADO', income: 700, study: 390, color: '#4d9b62' },
+        { name: 'ESTÚDIO DE JOGOS', icon: '🎮', scene: '🎮', work: 'CRIADOR(A) DE JOGOS', income: 680, study: 440, color: '#8067b4' },
       ],
     },
   };
@@ -107,7 +107,7 @@
     const home = state.home === 'family' ? 'Com a família' : 'Mora sozinho';
     ui.family.textContent = state.children ? `${home} • ${state.children} filho${state.children > 1 ? 's' : ''}` : home;
     ui.lifeTitle.textContent = state.career ? `${state.name}: ${state.career.work}` : 'Sua história';
-    ui.building.style.background = state.career?.color ?? '#d88358';
+    ui.building.textContent = state.career?.scene ?? '🏠';
   }
 
   function createYearEvent() {
