@@ -37,7 +37,7 @@
   let state;
 
   function freshState(inheritance = 0) {
-    state = { age: 18, money: 2000 + inheritance, assets: 0, happiness: 72, children: 0, inheritance, name: 'ALEX', home: 'family', starterChoice: null, path: null, career: null, year: 0 };
+    state = { age: 18, money: 2000 + inheritance, assets: 0, happiness: 72, children: 0, inheritance, name: 'ALEX', home: 'family', starterChoice: null, path: null, career: null, year: 0, seenEvents: { faculty: [], business: [] } };
   }
 
   function show(name) {
@@ -112,29 +112,49 @@
 
   function createYearEvent() {
     if (state.age >= 80) return finishLife();
-    const events = state.path === 'faculty' ? facultyEvents() : businessEvents();
-    const event = events[(state.year + state.age) % events.length];
+    const eventType = state.path === 'faculty' ? 'faculty' : 'business';
+    const events = eventType === 'faculty' ? facultyEvents() : businessEvents();
+    const event = pickUnusedEvent(events, eventType);
     ui.eventTitle.textContent = event.title;
     ui.eventText.textContent = event.text;
     ui.actions.innerHTML = event.actions.map((action, index) => `<button class="action-button ${index === 1 ? 'alt' : ''}" data-action="${action.id}" type="button">${action.label}</button>`).join('');
   }
 
+  // A lista seenEvents evita repetir uma pergunta até usar todas as opções.
+  function pickUnusedEvent(events, eventType) {
+    let available = events.filter((event) => !state.seenEvents[eventType].includes(event.id));
+    if (!available.length) {
+      state.seenEvents[eventType] = [];
+      available = events;
+    }
+    const event = available[Math.floor(Math.random() * available.length)];
+    state.seenEvents[eventType].push(event.id);
+    return event;
+  }
+
   function facultyEvents() {
     const studying = state.age < 23;
     return studying ? [
-      { title: 'O SEMESTRE COMEÇOU', text: `Você precisa se dedicar para se tornar ${state.career.work}. O que vai fazer?`, actions: [{ id: 'study', label: 'ESTUDAR BASTANTE' }, { id: 'balance', label: 'ESTUDAR E DESCANSAR' }] },
-      { title: 'SURGIU UM ESTÁGIO', text: 'É uma chance de aprender e ganhar uma pequena renda.', actions: [{ id: 'internship', label: 'ACEITAR O ESTÁGIO' }, { id: 'focus', label: 'FOCAR NOS ESTUDOS' }] },
+      { id: 'semester', title: 'O SEMESTRE COMEÇOU', text: `Você precisa se dedicar para se tornar ${state.career.work}. O que vai fazer?`, actions: [{ id: 'study', label: 'ESTUDAR BASTANTE' }, { id: 'balance', label: 'ESTUDAR E DESCANSAR' }] },
+      { id: 'internship', title: 'SURGIU UM ESTÁGIO', text: 'É uma chance de aprender e ganhar uma pequena renda.', actions: [{ id: 'internship', label: 'ACEITAR O ESTÁGIO' }, { id: 'focus', label: 'FOCAR NOS ESTUDOS' }] },
+      { id: 'group-project', title: 'TRABALHO EM GRUPO', text: 'A turma precisa entregar um projeto importante. Você vai chamar ajuda ou fazer tudo sozinho?', actions: [{ id: 'group-project', label: 'MONTAR UMA EQUIPE' }, { id: 'solo-project', label: 'FAZER SOZINHO' }] },
+      { id: 'college-fair', title: 'FEIRA DE PROFISSÕES', text: 'Uma feira pode trazer novos contatos, mas ocupa seu fim de semana.', actions: [{ id: 'network', label: 'IR À FEIRA' }, { id: 'rest', label: 'DESCANSAR EM CASA' }] },
     ] : [
-      { title: 'UMA NOVA OPORTUNIDADE', text: `Seu trabalho como ${state.career.work} pode crescer este ano.`, actions: [{ id: 'work-hard', label: 'TRABALHAR MUITO' }, { id: 'balance-work', label: 'TER TEMPO PRA VIDA' }] },
-      { title: 'CURSO DE ESPECIALIZAÇÃO', text: 'Você pode investir na carreira ou guardar o dinheiro.', actions: [{ id: 'specialize', label: 'FAZER O CURSO' }, { id: 'save', label: 'GUARDAR DINHEIRO' }] },
+      { id: 'opportunity', title: 'UMA NOVA OPORTUNIDADE', text: `Seu trabalho como ${state.career.work} pode crescer este ano.`, actions: [{ id: 'work-hard', label: 'TRABALHAR MUITO' }, { id: 'balance-work', label: 'TER TEMPO PRA VIDA' }] },
+      { id: 'specialization', title: 'CURSO DE ESPECIALIZAÇÃO', text: 'Você pode investir na carreira ou guardar o dinheiro.', actions: [{ id: 'specialize', label: 'FAZER O CURSO' }, { id: 'save', label: 'GUARDAR DINHEIRO' }] },
+      { id: 'home', title: 'UM LUGAR PARA MORAR', text: 'Você encontrou uma chance de melhorar sua casa. Vale investir agora?', actions: [{ id: 'house', label: 'MELHORAR A CASA' }, { id: 'rent', label: 'GUARDAR PARA DEPOIS' }] },
+      { id: 'weekend', title: 'FIM DE SEMANA LIVRE', text: 'Você pode aceitar trabalho extra ou recuperar a energia com a família.', actions: [{ id: 'work-hard', label: 'ACEITAR TRABALHO EXTRA' }, { id: 'rest', label: 'FICAR COM A FAMÍLIA' }] },
     ];
   }
 
   function businessEvents() {
     return [
-      { title: 'SEU NEGÓCIO PRECISA CRESCER', text: `A ${state.career.name} tem clientes, mas precisa de uma decisão.`, actions: [{ id: 'advertise', label: 'INVESTIR EM PROPAGANDA' }, { id: 'save', label: 'GUARDAR DINHEIRO' }] },
-      { title: 'CHEGOU UMA PROPOSTA', text: 'Um fornecedor ofereceu produtos mais baratos. Pode dar certo ou dar problema.', actions: [{ id: 'supplier', label: 'ACEITAR A PROPOSTA' }, { id: 'safe', label: 'ESCOLHER O SEGURO' }] },
-      { title: 'A EQUIPE ESTÁ CANSADA', text: 'Cuidar das pessoas pode melhorar sua empresa e sua felicidade.', actions: [{ id: 'team', label: 'CUIDAR DA EQUIPE' }, { id: 'work-hard', label: 'TRABALHAR MAIS' }] },
+      { id: 'growth', title: 'SEU NEGÓCIO PRECISA CRESCER', text: `A ${state.career.name} tem clientes, mas precisa de uma decisão.`, actions: [{ id: 'advertise', label: 'INVESTIR EM PROPAGANDA' }, { id: 'save', label: 'GUARDAR DINHEIRO' }] },
+      { id: 'supplier', title: 'CHEGOU UMA PROPOSTA', text: 'Um fornecedor ofereceu produtos mais baratos. Pode dar certo ou dar problema.', actions: [{ id: 'supplier', label: 'ACEITAR A PROPOSTA' }, { id: 'safe', label: 'ESCOLHER O SEGURO' }] },
+      { id: 'team', title: 'A EQUIPE ESTÁ CANSADA', text: 'Cuidar das pessoas pode melhorar sua empresa e sua felicidade.', actions: [{ id: 'team', label: 'CUIDAR DA EQUIPE' }, { id: 'work-hard', label: 'TRABALHAR MAIS' }] },
+      { id: 'new-store', title: 'SEGUNDA UNIDADE', text: 'O negócio está crescendo. Você abre uma nova unidade ou fortalece a atual?', actions: [{ id: 'expand', label: 'ABRIR OUTRA LOJA' }, { id: 'steady', label: 'MELHORAR A ATUAL' }] },
+      { id: 'customer', title: 'CLIENTE IMPORTANTE', text: 'Um cliente quer um pedido grande. Você prioriza qualidade ou preço baixo?', actions: [{ id: 'quality', label: 'CAPRICHAR NA QUALIDADE' }, { id: 'price', label: 'COBRAR MAIS BARATO' }] },
+      { id: 'repair', title: 'EQUIPAMENTO QUEBROU', text: 'Uma ferramenta importante parou de funcionar. Você conserta agora ou adia?', actions: [{ id: 'repair', label: 'CONSERTO IMEDIATO' }, { id: 'delay', label: 'ADIAR O CONSERTO' }] },
     ];
   }
 
@@ -142,8 +162,11 @@
     const career = state.career;
     const changes = {
       study: { money: -career.study, assets: 180, happiness: -5 }, balance: { money: -Math.round(career.study * .6), assets: 100, happiness: 5 }, internship: { money: 380, assets: 160, happiness: 3 }, focus: { money: -200, assets: 260, happiness: -2 },
+      'group-project': { money: -80, assets: 220, happiness: 6 }, 'solo-project': { money: -30, assets: 250, happiness: -2 }, network: { money: -120, assets: 230, happiness: 7 }, rest: { money: -50, assets: 70, happiness: 10 },
       'work-hard': { money: career.income + 340, assets: 300, happiness: -7 }, 'balance-work': { money: career.income, assets: 180, happiness: 7 }, specialize: { money: career.income - 500, assets: 440, happiness: 2 }, save: { money: career.income, assets: 240, happiness: 3 },
+      house: { money: career.income - 1500, assets: 1300, happiness: 8 }, rent: { money: career.income - 200, assets: 80, happiness: 4 },
       advertise: { money: career.income - 280, assets: 620, happiness: 4 }, supplier: { money: career.income + 530, assets: 420, happiness: -3 }, safe: { money: career.income + 150, assets: 270, happiness: 5 }, team: { money: career.income - 130, assets: 440, happiness: 10 },
+      expand: { money: career.income - 600, assets: 850, happiness: 3 }, steady: { money: career.income + 200, assets: 200, happiness: 5 }, quality: { money: career.income - 200, assets: 700, happiness: 9 }, price: { money: career.income + 500, assets: 200, happiness: -4 }, repair: { money: career.income - 330, assets: 400, happiness: 3 }, delay: { money: career.income + 100, assets: -100, happiness: -3 },
     };
     const change = id === 'supplier' && Math.random() < 0.3 ? { money: -1050, assets: -360, happiness: -12 } : changes[id];
     state.money += change.money;
